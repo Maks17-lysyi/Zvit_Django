@@ -1,0 +1,257 @@
+:root { 
+  /* Футбольна колірна схема */
+  --bg: #f0f8f0; /* Світло-зелений фон як газон */
+  --card: rgba(255, 255, 255, 0.95); /* Напівпрозорі білі картки */
+  --text: #1a3d1a; /* Темно-зелений текст */
+  --muted: #4a6741; /* Приглушений зелений */
+  --accent: #228b22; /* Яскравий зелений акцент */
+  --ok: #2d5016; /* Темно-зелений для позитивних */
+  --warn: #d4af37; /* Золотий для попереджень */
+  --bad: #8b0000; /* Темно-червоний для негативних */
+  --border: #c8e6c9; /* Світло-зелена рамка */
+  --field-lines: #e8f5e8; /* Лінії футбольного поля */
+  --grass: #4caf50; /* Кольір газону */
+  --stadium-bg: linear-gradient(135deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.1) 100%);
+}
+* { box-sizing: border-box; }
+html, body { 
+  margin:0; 
+  padding:0; 
+  font-family: 'Montserrat', 'Roboto', system-ui, -apple-system, Segoe UI, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji"; 
+  background: var(--bg); 
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* Stadium background */
+body {
+  background-image: 
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><pattern id="stadium" patternUnits="userSpaceOnUse" width="1200" height="800"><rect width="1200" height="800" fill="%23f0f8f0"/><g opacity="0.1"><rect x="0" y="0" width="1200" height="200" fill="%23c8e6c9"/><rect x="0" y="600" width="1200" height="200" fill="%23c8e6c9"/><rect x="0" y="200" width="1200" height="400" fill="%234caf50"/><circle cx="600" cy="400" r="100" fill="none" stroke="white" stroke-width="3"/><line x1="0" y1="400" x2="1200" y2="400" stroke="white" stroke-width="3"/><rect x="0" y="300" width="200" height="200" fill="none" stroke="white" stroke-width="3"/><rect x="1000" y="300" width="200" height="200" fill="none" stroke="white" stroke-width="3"/></g></pattern></defs><rect width="1200" height="800" fill="url(%23stadium)"/></svg>'),
+    var(--stadium-bg);
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.hero { background: linear-gradient(135deg, #ffffff 0%, var(--field-lines) 60%, #ffffff 100%); border-bottom: 2px solid var(--border); position: relative; }
+.hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: repeating-linear-gradient(90deg, transparent, transparent 98px, var(--border) 100px); opacity: 0.3; pointer-events: none; }
+.hero-inner { max-width:1100px; margin:0 auto; padding:32px 24px; }
+.hero h1 { margin:0 0 8px; font-size:32px; }
+.hero p { margin:0; color: var(--muted); }
+.container { max-width: 1100px; margin: 0 auto; padding: 24px; }
+.topbar { position: sticky; top:0; z-index:10; background: var(--card); border-bottom: 2px solid var(--border); box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.topbar-inner { max-width:1100px; margin:0 auto; padding:12px 24px; display:flex; align-items:center; justify-content:space-between; }
+.nav a { margin:0 8px; color: var(--text); font-weight: 500; transition: color 0.2s; }
+.nav a:hover { color: var(--accent); text-decoration: none; }
+.brand { font-weight: 800; font-size: 20px; color: var(--text); text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
+.grid { display:grid; gap:16px; }
+.grid.cols-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.card { background: var(--card); border: 2px solid var(--border); border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.2s, box-shadow 0.2s; }
+.card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+table { width:100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; border: 2px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+th { background: var(--field-lines); color: var(--text); font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+.list { list-style: none; margin:0; padding:0; }
+.list li { padding:10px 12px; background: var(--card); border: 2px solid var(--border); border-radius:10px; margin-bottom:8px; transition: all 0.2s; }
+.list li:hover { background: var(--field-lines); border-color: var(--accent); }
+.muted { color: var(--muted); }
+.badges { display:flex; gap:8px; align-items:center; flex-wrap: wrap; }
+.badge { display:inline-block; padding:6px 12px; border-radius:20px; font-size: 12px; font-weight: 600; border: 2px solid var(--border); background: var(--card); transition: all 0.2s; }
+.badge:hover { transform: scale(1.05); }
+.badge.ok { background: rgba(45,80,22,.1); border-color: var(--ok); color: var(--ok); }
+.badge.warn { background: rgba(212,175,55,.1); border-color: var(--warn); color: var(--warn); }
+.badge.bad { background: rgba(139,0,0,.1); border-color: var(--bad); color: var(--bad); }
+.badge.prob { background: var(--grass); color: white; border-color: var(--grass); font-weight: 700; }
+.section-title { margin: 8px 0 12px; font-size: 18px; font-weight: 600; }
+.title { margin:0 0 8px; font-size: 24px; font-weight: 700; }
+.subtitle { margin:0 0 16px; color: var(--muted); }
+.space-y > * + * { margin-top: 12px; }
+.prob { font-variant-numeric: tabular-nums; }
+.footer { border-top: 2px solid var(--border); padding: 20px 0; background: var(--card); margin-top: 32px; box-shadow: 0 -2px 8px rgba(0,0,0,0.1); }
+.footer-inner { display:flex; align-items:center; justify-content:space-between; }
+.footer .socials a { color: var(--accent); margin: 0 8px; font-weight: 500; }
+.footer .socials a:hover { color: var(--grass); }
+
+/* Кнопки та форми */
+button, input[type="submit"] { 
+  background: var(--accent); 
+  color: white; 
+  border: none; 
+  padding: 8px 16px; 
+  border-radius: 20px; 
+  font-weight: 600; 
+  cursor: pointer; 
+  transition: all 0.2s; 
+}
+button:hover, input[type="submit"]:hover { 
+  background: var(--grass); 
+  transform: translateY(-1px); 
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2); 
+}
+
+input[type="text"], input[type="search"] { 
+  background: var(--card); 
+  border: 2px solid var(--border); 
+  color: var(--text); 
+  transition: border-color 0.2s; 
+}
+input[type="text"]:focus, input[type="search"]:focus { 
+  outline: none; 
+  border-color: var(--accent); 
+  box-shadow: 0 0 0 3px rgba(34,139,34,0.1); 
+}
+
+/* Футбольні спеціальні елементи */
+.football-field { 
+  background: var(--grass); 
+  border: 3px solid white; 
+  border-radius: 12px; 
+  position: relative; 
+  overflow: hidden; 
+}
+.football-field::before { 
+  content: ''; 
+  position: absolute; 
+  top: 50%; 
+  left: 0; 
+  right: 0; 
+  height: 2px; 
+  background: white; 
+  transform: translateY(-50%); 
+}
+.football-field::after { 
+  content: ''; 
+  position: absolute; 
+  top: 50%; 
+  left: 50%; 
+  width: 40px; 
+  height: 40px; 
+  border: 2px solid white; 
+  border-radius: 50%; 
+  transform: translate(-50%, -50%); 
+}
+
+/* Покращення типографіки */
+.section-title { 
+  margin: 12px 0 16px; 
+  font-size: 20px; 
+  font-weight: 700; 
+  color: var(--text); 
+  position: relative; 
+  padding-left: 12px; 
+}
+.section-title::before { 
+  content: ''; 
+  position: absolute; 
+  left: 0; 
+  top: 50%; 
+  transform: translateY(-50%); 
+  width: 4px; 
+  height: 20px; 
+  background: var(--accent); 
+  border-radius: 2px; 
+}
+
+.title { 
+  margin: 0 0 12px; 
+  font-size: 28px; 
+  font-weight: 800; 
+  color: var(--text); 
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1); 
+}
+
+/* Анімації */
+@keyframes pulse { 
+  0%, 100% { opacity: 1; } 
+  50% { opacity: 0.7; } 
+}
+
+.loading { 
+  animation: pulse 1.5s ease-in-out infinite; 
+}
+
+/* Accessibility improvements */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus indicators */
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: var(--accent);
+  color: white;
+  padding: 8px;
+  text-decoration: none;
+  border-radius: 4px;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  top: 6px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --card: #ffffff;
+    --text: #000000;
+    --border: #000000;
+    --accent: #0066cc;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1a1a;
+    --card: rgba(255, 255, 255, 0.1);
+    --text: #ffffff;
+    --muted: #cccccc;
+    --border: #333333;
+    --field-lines: #2a2a2a;
+  }
+}
+
+/* Адаптивність */
+@media (max-width: 768px) { 
+  .grid.cols-2 { grid-template-columns: 1fr; }
+  .topbar-inner { flex-direction: column; gap: 12px; }
+  .nav { display: flex; flex-wrap: wrap; justify-content: center; }
+  .hero-inner { padding: 24px 16px; }
+  .container { padding: 16px; }
+  .title { font-size: 24px; }
+}
+

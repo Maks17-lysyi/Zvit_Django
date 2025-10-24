@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}{{ team.name }}{% endblock %}
+{% block content %}
+  <div class="title">{{ team.name }}</div>
+  <div class="grid cols-2">
+    <div>
+      <div class="section-title">Останні матчі (домашні)</div>
+      <ul class="list">
+        {% for m in recent_home %}
+        <li><a href="{% url 'match_detail' m.id %}">{{ m.date_utc|date:"Y-m-d" }}: {{ m.home_team }} vs {{ m.away_team }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div>
+      <div class="section-title">Останні матчі (виїзні)</div>
+      <ul class="list">
+        {% for m in recent_away %}
+        <li><a href="{% url 'match_detail' m.id %}">{{ m.date_utc|date:"Y-m-d" }}: {{ m.home_team }} vs {{ m.away_team }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+{% endblock %}
+
